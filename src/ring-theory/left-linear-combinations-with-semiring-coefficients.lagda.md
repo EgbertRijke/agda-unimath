@@ -1,7 +1,7 @@
 # Left linear combinations with respect to semirings
 
 ```agda
-module ring-theory.left-linear-combinations-of-elements-semirings where
+module ring-theory.left-linear-combinations-with-semiring-coefficients where
 ```
 
 <details><summary>Imports</summary>

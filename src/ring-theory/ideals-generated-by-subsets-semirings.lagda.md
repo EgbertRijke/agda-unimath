@@ -37,7 +37,7 @@ open import order-theory.order-preserving-maps-large-preorders
 open import order-theory.reflective-galois-connections-large-posets
 
 open import ring-theory.ideals-semirings
-open import ring-theory.linear-combinations-of-elements-semirings
+open import ring-theory.linear-combinations-with-semiring-coefficients
 open import ring-theory.monoids-with-semiring-action
 open import ring-theory.poset-of-ideals-semirings
 open import ring-theory.semirings

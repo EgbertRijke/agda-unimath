@@ -2,7 +2,7 @@
 
 ```agda
 module
-  commutative-algebra.linear-combinations-of-elements-commutative-semirings
+  commutative-algebra.linear-combinations-with-commutative-semiring-coefficients
   where
 ```
 
@@ -35,7 +35,7 @@ open import lists.concatenation-lists
 open import lists.functoriality-lists
 open import lists.lists
 
-open import ring-theory.linear-combinations-of-elements-semirings
+open import ring-theory.linear-combinations-with-semiring-coefficients
 
 open import structured-types.magmas
 ```

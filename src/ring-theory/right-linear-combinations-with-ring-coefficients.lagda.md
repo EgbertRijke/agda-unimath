@@ -1,7 +1,7 @@
 # Right linear combinations with respect to rings
 
 ```agda
-module ring-theory.right-linear-combinations-of-elements-rings where
+module ring-theory.right-linear-combinations-with-ring-coefficients where
 ```
 
 <details><summary>Imports</summary>
