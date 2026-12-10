@@ -8,6 +8,7 @@ module commutative-algebra.ideals-commutative-semirings where
 
 ```agda
 open import commutative-algebra.commutative-semirings
+open import commutative-algebra.nonunital-commutative-subsemirings
 open import commutative-algebra.subsets-commutative-semirings
 
 open import foundation.action-on-identifications-functions
@@ -395,6 +396,25 @@ module _
     is-closed-under-two-sided-multiplication-ideal-Semiring
       ( semiring-Commutative-Semiring A)
       ( two-sided-ideal-ideal-Commutative-Semiring)
+
+  is-closed-under-multiplication-ideal-Commutative-Semiring :
+    is-closed-under-multiplication-subset-Commutative-Semiring A
+      subset-ideal-Commutative-Semiring
+  is-closed-under-multiplication-ideal-Commutative-Semiring =
+    is-closed-under-multiplication-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
+      ( I)
+
+  is-nonunital-subsemiring-ideal-Commutative-Semiring :
+    is-nonunital-subsemiring-subset-Commutative-Semiring A
+      subset-ideal-Commutative-Semiring
+  is-nonunital-subsemiring-ideal-Commutative-Semiring =
+    is-nonunital-subsemiring-ideal-Semiring (semiring-Commutative-Semiring A) I
+
+  nonunital-subsemiring-ideal-Commutative-Semiring :
+    Nonunital-Commutative-Subsemiring l2 A
+  nonunital-subsemiring-ideal-Commutative-Semiring =
+    nonunital-subsemiring-ideal-Semiring (semiring-Commutative-Semiring A) I
 ```
 
 ## Properties

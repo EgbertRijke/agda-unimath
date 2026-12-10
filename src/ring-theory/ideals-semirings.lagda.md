@@ -139,7 +139,8 @@ module _
   is-additive-submonoid-ideal-Semiring =
     pr1 is-ideal-ideal-Semiring
 
-  additive-submonoid-ideal-Semiring : Submonoid l2 (additive-monoid-Semiring R)
+  additive-submonoid-ideal-Semiring :
+    Submonoid l2 (additive-monoid-Semiring R)
   pr1 additive-submonoid-ideal-Semiring =
     subset-ideal-Semiring
   pr2 additive-submonoid-ideal-Semiring =
@@ -170,7 +171,8 @@ module _
       ( is-closed-under-two-sided-multiplication-ideal-Semiring)
 
   is-closed-under-right-multiplication-ideal-Semiring :
-    is-closed-under-right-multiplication-subset-Semiring R subset-ideal-Semiring
+    is-closed-under-right-multiplication-subset-Semiring R
+      subset-ideal-Semiring
   is-closed-under-right-multiplication-ideal-Semiring =
     is-closed-under-right-multiplication-is-closed-under-two-sided-multiplication-subset-Semiring
       ( R)

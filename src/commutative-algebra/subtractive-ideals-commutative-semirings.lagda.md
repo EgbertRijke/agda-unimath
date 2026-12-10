@@ -210,7 +210,7 @@ module _
       ideal-subtractive-ideal-Commutative-Semiring
 
   nonunital-subsemiring-subtractive-ideal-Commutative-Semiring :
-    Nonunital-Subsemiring l2 R
+    Nonunital-Commutative-Subsemiring l2 R
   nonunital-subsemiring-subtractive-ideal-Commutative-Semiring =
     nonunital-subsemiring-ideal-Commutative-Semiring R
       ideal-subtractive-ideal-Commutative-Semiring
@@ -222,7 +222,8 @@ module _
 
 ```agda
 module _
-  {l1 l2 l3 : Level} (R : Commutative-Semiring l1) (I : subtractive-ideal-Commutative-Semiring l2 R)
+  {l1 l2 l3 : Level} (R : Commutative-Semiring l1)
+  (I : subtractive-ideal-Commutative-Semiring l2 R)
   where
 
   has-same-elements-subtractive-ideal-Commutative-Semiring :
@@ -233,7 +234,8 @@ module _
       ( subset-subtractive-ideal-Commutative-Semiring R J)
 
 module _
-  {l1 l2 : Level} (R : Commutative-Semiring l1) (I : subtractive-ideal-Commutative-Semiring l2 R)
+  {l1 l2 : Level} (R : Commutative-Semiring l1)
+  (I : subtractive-ideal-Commutative-Semiring l2 R)
   where
 
   refl-has-same-elements-subtractive-ideal-Commutative-Semiring :

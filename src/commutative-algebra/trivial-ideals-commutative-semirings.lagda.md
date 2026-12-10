@@ -7,6 +7,12 @@ module commutative-algebra.trivial-ideals-commutative-semirings where
 <details><summary>Imports</summary>
 
 ```agda
+open import commutative-algebra.ideals-commutative-semirings
+open import commutative-algebra.poset-of-ideals-commutative-semirings
+open import commutative-algebra.commutative-semirings
+open import commutative-algebra.subsets-commutative-semirings
+open import commutative-algebra.subtractive-ideals-commutative-semirings
+
 open import foundation.action-on-identifications-functions
 open import foundation.dependent-pair-types
 open import foundation.dependent-function-types
@@ -17,20 +23,16 @@ open import foundation.propositions
 open import foundation.sets
 open import foundation.universe-levels
 
-open import commutative-algebra.ideals-commutative-semirings
-open import commutative-algebra.poset-of-ideals-commutative-semirings
-open import commutative-algebra.commutative-semirings
-open import commutative-algebra.subsets-commutative-semirings
-open import commutative-algebra.subtractive-ideals-commutative-semirings
+open import ring-theory.trivial-ideals-semirings
 ```
 
 </details>
 
 ## Idea
 
-An [ideal](commutative-algebra.ideals-semirings.md) `I` of a [semiring](commutative-algebra.semirings.md) `R` is called {{#concept "trivial" Disambiguation="ideal of a semiring" Agda=is-trivial-ideal-Semiring}} if every element of `I` is `0`.
+An [ideal](commutative-algebra.ideals-commutative-semirings.md) `I` of a [commutative semiring](commutative-algebra.commutative-semirings.md) `R` is called {{#concept "trivial" Disambiguation="ideal of a commutative semiring" Agda=is-trivial-ideal-Semiring}} if every element of `I` is equal to `0`.
 
-The (standard) {{#concept "trivial ideal" Disambiguation=semiring Agda=trivial-ideal-Semiring}} is the ideal whose underlying [subset](commutative-algebra.subsets-semirings.md) is
+The (standard) {{#concept "trivial ideal" Disambiguation=semiring Agda=trivial-ideal-Commutative-Semiring}} is the ideal whose underlying [subset](commutative-algebra.subsets-semirings.md) is
 
 ```text
   { x : R ∣ x ＝ 0 }.
@@ -38,218 +40,174 @@ The (standard) {{#concept "trivial ideal" Disambiguation=semiring Agda=trivial-i
 
 ## Definitions
 
-### The predicate of being a trivial ideal of a semiring
+### The predicate of being a trivial ideal of a commutative semiring
 
 ```agda
 module _
-  {l1 l2 : Level} (R : Semiring l1) (I : ideal-Semiring l2 R)
+  {l1 l2 : Level} (A : Commutative-Semiring l1) (I : ideal-Commutative-Semiring l2 A)
   where
 
-  is-trivial-ideal-Semiring : UU (l1 ⊔ l2)
-  is-trivial-ideal-Semiring =
-    {x : type-Semiring R} → is-in-ideal-Semiring R I x → is-zero-Semiring R x
+  is-trivial-ideal-Commutative-Semiring : UU (l1 ⊔ l2)
+  is-trivial-ideal-Commutative-Semiring =
+    is-trivial-ideal-Semiring (semiring-Commutative-Semiring A) I
 
-  is-prop-is-trivial-ideal-Semiring :
-    is-prop is-trivial-ideal-Semiring
-  is-prop-is-trivial-ideal-Semiring =
-    is-prop-implicit-Π
-      ( λ _ → is-prop-function-type (is-set-type-Semiring R _ _))
+  is-prop-is-trivial-ideal-Commutative-Semiring :
+    is-prop is-trivial-ideal-Commutative-Semiring
+  is-prop-is-trivial-ideal-Commutative-Semiring =
+    is-prop-is-trivial-ideal-Semiring (semiring-Commutative-Semiring A) I
 
-  is-trivial-prop-ideal-Semiring : Prop (l1 ⊔ l2)
-  pr1 is-trivial-prop-ideal-Semiring =
-    is-trivial-ideal-Semiring
-  pr2 is-trivial-prop-ideal-Semiring =
-    is-prop-is-trivial-ideal-Semiring
+  is-trivial-prop-ideal-Commutative-Semiring : Prop (l1 ⊔ l2)
+  is-trivial-prop-ideal-Commutative-Semiring =
+    is-trivial-prop-ideal-Semiring (semiring-Commutative-Semiring A) I
 ```
 
-### The predicate of being a trivial left ideal of a semiring
+### The standard trivial ideal of a commutative semiring
 
 ```agda
 module _
-  {l1 l2 : Level} (R : Semiring l1) (I : left-ideal-Semiring l2 R)
+  {l1 : Level} (A : Commutative-Semiring l1)
   where
 
-  is-trivial-left-ideal-Semiring : UU (l1 ⊔ l2)
-  is-trivial-left-ideal-Semiring =
-    {x : type-Semiring R} →
-    is-in-left-ideal-Semiring R I x → is-zero-Semiring R x
+  subset-trivial-ideal-Commutative-Semiring :
+    subset-Commutative-Semiring l1 A
+  subset-trivial-ideal-Commutative-Semiring =
+    subset-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  is-prop-is-trivial-left-ideal-Semiring :
-    is-prop is-trivial-left-ideal-Semiring
-  is-prop-is-trivial-left-ideal-Semiring =
-    is-prop-implicit-Π
-      ( λ _ → is-prop-function-type (is-set-type-Semiring R _ _))
+  is-in-trivial-ideal-Commutative-Semiring :
+    type-Commutative-Semiring A → UU l1
+  is-in-trivial-ideal-Commutative-Semiring =
+    is-in-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  is-trivial-prop-left-ideal-Semiring : Prop (l1 ⊔ l2)
-  pr1 is-trivial-prop-left-ideal-Semiring =
-    is-trivial-left-ideal-Semiring
-  pr2 is-trivial-prop-left-ideal-Semiring =
-    is-prop-is-trivial-left-ideal-Semiring
-```
+  is-prop-is-in-trivial-ideal-Commutative-Semiring :
+    (x : type-Commutative-Semiring A) →
+    is-prop (is-in-trivial-ideal-Commutative-Semiring x)
+  is-prop-is-in-trivial-ideal-Commutative-Semiring =
+    is-prop-is-in-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-### The predicate of being a trivial right ideal of a semiring
-
-```agda
-module _
-  {l1 l2 : Level} (R : Semiring l1) (I : right-ideal-Semiring l2 R)
-  where
-
-  is-trivial-right-ideal-Semiring : UU (l1 ⊔ l2)
-  is-trivial-right-ideal-Semiring =
-    {x : type-Semiring R} →
-    is-in-right-ideal-Semiring R I x → is-zero-Semiring R x
-
-  is-prop-is-trivial-right-ideal-Semiring :
-    is-prop is-trivial-right-ideal-Semiring
-  is-prop-is-trivial-right-ideal-Semiring =
-    is-prop-implicit-Π
-      ( λ _ → is-prop-function-type (is-set-type-Semiring R _ _))
-
-  is-trivial-prop-right-ideal-Semiring : Prop (l1 ⊔ l2)
-  pr1 is-trivial-prop-right-ideal-Semiring =
-    is-trivial-right-ideal-Semiring
-  pr2 is-trivial-prop-right-ideal-Semiring =
-    is-prop-is-trivial-right-ideal-Semiring
-```
-
-### The standard trivial ideal of a semiring
-
-```agda
-module _
-  {l1 : Level} (R : Semiring l1)
-  where
-
-  subset-trivial-ideal-Semiring : subset-Semiring l1 R
-  subset-trivial-ideal-Semiring x = Id-Prop (set-Semiring R) x (zero-Semiring R)
-
-  is-in-trivial-ideal-Semiring : type-Semiring R → UU l1
-  is-in-trivial-ideal-Semiring =
-    is-in-subset-Semiring R subset-trivial-ideal-Semiring
-
-  is-prop-is-in-trivial-ideal-Semiring :
-    (x : type-Semiring R) → is-prop (is-in-trivial-ideal-Semiring x)
-  is-prop-is-in-trivial-ideal-Semiring =
-    is-prop-is-in-subset-Semiring R subset-trivial-ideal-Semiring
-
-  type-trivial-ideal-Semiring :
+  type-trivial-ideal-Commutative-Semiring :
     UU l1
-  type-trivial-ideal-Semiring =
-    type-subset-Semiring R subset-trivial-ideal-Semiring
+  type-trivial-ideal-Commutative-Semiring =
+    type-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  inclusion-trivial-ideal-Semiring :
-    type-trivial-ideal-Semiring → type-Semiring R
-  inclusion-trivial-ideal-Semiring =
-    inclusion-subset-Semiring R subset-trivial-ideal-Semiring
+  inclusion-trivial-ideal-Commutative-Semiring :
+    type-trivial-ideal-Commutative-Semiring → type-Commutative-Semiring A
+  inclusion-trivial-ideal-Commutative-Semiring =
+    inclusion-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  ap-inclusion-trivial-ideal-Semiring :
-    (x y : type-trivial-ideal-Semiring) → x ＝ y →
-    inclusion-trivial-ideal-Semiring x ＝ inclusion-trivial-ideal-Semiring y
-  ap-inclusion-trivial-ideal-Semiring =
-    ap-inclusion-subset-Semiring R subset-trivial-ideal-Semiring
+  ap-inclusion-trivial-ideal-Commutative-Semiring :
+    (x y : type-trivial-ideal-Commutative-Semiring) → x ＝ y →
+    inclusion-trivial-ideal-Commutative-Semiring x ＝
+    inclusion-trivial-ideal-Commutative-Semiring y
+  ap-inclusion-trivial-ideal-Commutative-Semiring =
+    ap-inclusion-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  is-in-trivial-ideal-inclusion-trivial-ideal-Semiring :
-    (x : type-trivial-ideal-Semiring) →
-    is-in-trivial-ideal-Semiring (inclusion-trivial-ideal-Semiring x)
-  is-in-trivial-ideal-inclusion-trivial-ideal-Semiring =
-    is-in-subset-inclusion-subset-Semiring R subset-trivial-ideal-Semiring
+  is-in-trivial-ideal-inclusion-trivial-ideal-Commutative-Semiring :
+    (x : type-trivial-ideal-Commutative-Semiring) →
+    is-in-trivial-ideal-Commutative-Semiring
+      ( inclusion-trivial-ideal-Commutative-Semiring x)
+  is-in-trivial-ideal-inclusion-trivial-ideal-Commutative-Semiring =
+    is-in-trivial-ideal-inclusion-trivial-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
 
-  is-closed-under-eq-trivial-ideal-Semiring :
-    {x y : type-Semiring R} → is-in-trivial-ideal-Semiring x →
-    x ＝ y → is-in-trivial-ideal-Semiring y
-  is-closed-under-eq-trivial-ideal-Semiring =
-    is-closed-under-eq-subset-Semiring R subset-trivial-ideal-Semiring
+  is-closed-under-eq-trivial-ideal-Commutative-Semiring :
+    {x y : type-Commutative-Semiring A} →
+    is-in-trivial-ideal-Commutative-Semiring x →
+    x ＝ y → is-in-trivial-ideal-Commutative-Semiring y
+  is-closed-under-eq-trivial-ideal-Commutative-Semiring =
+    is-closed-under-eq-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  is-closed-under-eq-trivial-ideal-Semiring' :
-    {x y : type-Semiring R} → is-in-trivial-ideal-Semiring y →
-    x ＝ y → is-in-trivial-ideal-Semiring x
-  is-closed-under-eq-trivial-ideal-Semiring' =
-    is-closed-under-eq-subset-Semiring' R subset-trivial-ideal-Semiring
+  is-closed-under-eq-trivial-ideal-Commutative-Semiring' :
+    {x y : type-Commutative-Semiring A} →
+    is-in-trivial-ideal-Commutative-Semiring y →
+    x ＝ y → is-in-trivial-ideal-Commutative-Semiring x
+  is-closed-under-eq-trivial-ideal-Commutative-Semiring' =
+    is-closed-under-eq-trivial-ideal-Semiring' (semiring-Commutative-Semiring A)
 
-  contains-zero-trivial-ideal-Semiring :
-    contains-zero-subset-Semiring R subset-trivial-ideal-Semiring
-  contains-zero-trivial-ideal-Semiring = refl
+  contains-zero-trivial-ideal-Commutative-Semiring :
+    contains-zero-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  contains-zero-trivial-ideal-Commutative-Semiring =
+    contains-zero-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  is-closed-under-addition-trivial-ideal-Semiring :
-    is-closed-under-addition-subset-Semiring R subset-trivial-ideal-Semiring
-  is-closed-under-addition-trivial-ideal-Semiring refl refl =
-    left-unit-law-add-Semiring R _
-
-  is-additive-submonoid-trivial-ideal-Semiring :
-    is-additive-submonoid-subset-Semiring R subset-trivial-ideal-Semiring
-  pr1 is-additive-submonoid-trivial-ideal-Semiring =
-    contains-zero-trivial-ideal-Semiring
-  pr2 is-additive-submonoid-trivial-ideal-Semiring =
+  is-closed-under-addition-trivial-ideal-Commutative-Semiring :
+    is-closed-under-addition-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-closed-under-addition-trivial-ideal-Commutative-Semiring =
     is-closed-under-addition-trivial-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
 
-  is-closed-under-two-sided-multiplication-trivial-ideal-Semiring :
-    is-closed-under-two-sided-multiplication-subset-Semiring R
-      subset-trivial-ideal-Semiring
-  is-closed-under-two-sided-multiplication-trivial-ideal-Semiring refl =
-    ap (mul-Semiring' R _) (right-zero-law-mul-Semiring R _) ∙
-    left-zero-law-mul-Semiring R _
-
-  is-closed-under-left-multiplication-trivial-ideal-Semiring :
-    is-closed-under-left-multiplication-subset-Semiring R
-      subset-trivial-ideal-Semiring
-  is-closed-under-left-multiplication-trivial-ideal-Semiring refl =
-    right-zero-law-mul-Semiring R _
-
-  is-closed-under-right-multiplication-trivial-ideal-Semiring :
-    is-closed-under-right-multiplication-subset-Semiring R
-      subset-trivial-ideal-Semiring
-  is-closed-under-right-multiplication-trivial-ideal-Semiring refl =
-    left-zero-law-mul-Semiring R _
-
-  is-closed-under-multiplication-trivial-ideal-Semiring :
-    is-closed-under-multiplication-subset-Semiring R
-      subset-trivial-ideal-Semiring
-  is-closed-under-multiplication-trivial-ideal-Semiring refl refl =
-    left-zero-law-mul-Semiring R _
-
-  is-left-ideal-trivial-ideal-Semiring :
-    is-left-ideal-subset-Semiring R subset-trivial-ideal-Semiring
-  pr1 is-left-ideal-trivial-ideal-Semiring =
+  is-additive-submonoid-trivial-ideal-Commutative-Semiring :
+    is-additive-submonoid-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-additive-submonoid-trivial-ideal-Commutative-Semiring =
     is-additive-submonoid-trivial-ideal-Semiring
-  pr2 is-left-ideal-trivial-ideal-Semiring =
-    is-closed-under-left-multiplication-trivial-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
 
-  trivial-left-ideal-Semiring : left-ideal-Semiring l1 R
-  pr1 trivial-left-ideal-Semiring = subset-trivial-ideal-Semiring
-  pr2 trivial-left-ideal-Semiring = is-left-ideal-trivial-ideal-Semiring
-
-  is-right-ideal-trivial-ideal-Semiring :
-    is-right-ideal-subset-Semiring R subset-trivial-ideal-Semiring
-  pr1 is-right-ideal-trivial-ideal-Semiring =
-    is-additive-submonoid-trivial-ideal-Semiring
-  pr2 is-right-ideal-trivial-ideal-Semiring =
-    is-closed-under-right-multiplication-trivial-ideal-Semiring
-
-  trivial-right-ideal-Semiring : right-ideal-Semiring l1 R
-  pr1 trivial-right-ideal-Semiring = subset-trivial-ideal-Semiring
-  pr2 trivial-right-ideal-Semiring = is-right-ideal-trivial-ideal-Semiring
-
-  is-ideal-trivial-ideal-Semiring :
-    is-ideal-subset-Semiring R subset-trivial-ideal-Semiring
-  pr1 is-ideal-trivial-ideal-Semiring =
-    is-additive-submonoid-trivial-ideal-Semiring
-  pr2 is-ideal-trivial-ideal-Semiring =
+  is-closed-under-two-sided-multiplication-trivial-ideal-Commutative-Semiring :
+    is-closed-under-two-sided-multiplication-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-closed-under-two-sided-multiplication-trivial-ideal-Commutative-Semiring =
     is-closed-under-two-sided-multiplication-trivial-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
 
-  trivial-ideal-Semiring : ideal-Semiring l1 R
-  pr1 trivial-ideal-Semiring = subset-trivial-ideal-Semiring
-  pr2 trivial-ideal-Semiring = is-ideal-trivial-ideal-Semiring
+  is-closed-under-left-multiplication-trivial-ideal-Commutative-Semiring :
+    is-closed-under-left-multiplication-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-closed-under-left-multiplication-trivial-ideal-Commutative-Semiring =
+    is-closed-under-left-multiplication-trivial-ideal-Semiring 
+      ( semiring-Commutative-Semiring A)
 
-  is-trivial-trivial-ideal-Semiring :
-    is-trivial-ideal-Semiring R trivial-ideal-Semiring
-  is-trivial-trivial-ideal-Semiring H = H
+  is-closed-under-right-multiplication-trivial-ideal-Commutative-Semiring :
+    is-closed-under-right-multiplication-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-closed-under-right-multiplication-trivial-ideal-Commutative-Semiring =
+    is-closed-under-right-multiplication-trivial-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
 
-  is-trivial-trivial-left-ideal-Semiring :
-    is-trivial-left-ideal-Semiring R trivial-left-ideal-Semiring
-  is-trivial-trivial-left-ideal-Semiring H = H
+  is-closed-under-multiplication-trivial-ideal-Commutative-Semiring :
+    is-closed-under-multiplication-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-closed-under-multiplication-trivial-ideal-Commutative-Semiring =
+    is-closed-under-multiplication-trivial-ideal-Semiring
+      ( semiring-Commutative-Semiring A)
 
-  is-trivial-trivial-right-ideal-Semiring :
-    is-trivial-right-ideal-Semiring R trivial-right-ideal-Semiring
-  is-trivial-trivial-right-ideal-Semiring H = H
+  is-left-ideal-trivial-ideal-Commutative-Semiring :
+    is-left-ideal-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-left-ideal-trivial-ideal-Commutative-Semiring =
+    is-left-ideal-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
+
+  trivial-left-ideal-Commutative-Semiring :
+    left-ideal-Commutative-Semiring l1 A
+  trivial-left-ideal-Commutative-Semiring =
+    trivial-left-ideal-Semiring (semiring-Commutative-Semiring A)
+
+  is-right-ideal-trivial-ideal-Commutative-Semiring :
+    is-right-ideal-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-right-ideal-trivial-ideal-Commutative-Semiring =
+    is-right-ideal-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
+
+  trivial-right-ideal-Commutative-Semiring :
+    right-ideal-Commutative-Semiring l1 A
+  trivial-right-ideal-Commutative-Semiring =
+    trivial-right-ideal-Semiring (semiring-Commutative-Semiring A)
+
+  is-ideal-trivial-ideal-Commutative-Semiring :
+    is-ideal-subset-Commutative-Semiring A
+      subset-trivial-ideal-Commutative-Semiring
+  is-ideal-trivial-ideal-Commutative-Semiring =
+    is-ideal-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
+
+  trivial-ideal-Commutative-Semiring :
+    ideal-Commutative-Semiring l1 A
+  trivial-ideal-Commutative-Semiring =
+    trivial-ideal-Semiring (semiring-Commutative-Semiring A)
+
+  is-trivial-trivial-ideal-Commutative-Semiring :
+    is-trivial-ideal-Commutative-Semiring A trivial-ideal-Commutative-Semiring
+  is-trivial-trivial-ideal-Commutative-Semiring =
+    is-trivial-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 ```
 
 ## Properties
@@ -258,168 +216,59 @@ module _
 
 ```agda
 module _
-  {l1 l2 : Level} (R : Semiring l1) (I : ideal-Semiring l2 R)
+  {l1 l2 : Level} (A : Commutative-Semiring l1)
+  (I : ideal-Commutative-Semiring l2 A)
   where
 
-  is-subtractive-is-trivial-ideal-Semiring :
-    is-trivial-ideal-Semiring R I → is-subtractive-ideal-Semiring R I
-  is-subtractive-is-trivial-ideal-Semiring H u v =
-    is-closed-under-eq-ideal-Semiring R I v
-      ( ap (add-Semiring' R _) (H u) ∙ left-unit-law-add-Semiring R _)
+  is-subtractive-is-trivial-ideal-Commutative-Semiring :
+    is-trivial-ideal-Commutative-Semiring A I →
+    is-subtractive-ideal-Commutative-Semiring A I
+  is-subtractive-is-trivial-ideal-Commutative-Semiring =
+    is-subtractive-is-trivial-ideal-Semiring (semiring-Commutative-Semiring A) I
 
 module _
-  {l1 : Level} (R : Semiring l1)
+  {l1 : Level} (A : Commutative-Semiring l1)
   where
 
-  is-subtractive-trivial-ideal-Semiring :
-    is-subtractive-ideal-Semiring R (trivial-ideal-Semiring R)
-  is-subtractive-trivial-ideal-Semiring =
-    is-subtractive-is-trivial-ideal-Semiring R
-      ( trivial-ideal-Semiring R)
-      ( is-trivial-trivial-ideal-Semiring R)
+  is-subtractive-trivial-ideal-Commutative-Semiring :
+    is-subtractive-ideal-Commutative-Semiring A
+      ( trivial-ideal-Commutative-Semiring A)
+  is-subtractive-trivial-ideal-Commutative-Semiring =
+    is-subtractive-trivial-ideal-Semiring (semiring-Commutative-Semiring A)
 
-  trivial-subtractive-ideal-Semiring :
-    subtractive-ideal-Semiring l1 R
-  pr1 trivial-subtractive-ideal-Semiring =
-    trivial-ideal-Semiring R
-  pr2 trivial-subtractive-ideal-Semiring =
-    is-subtractive-trivial-ideal-Semiring
-
-module _
-  {l1 l2 : Level} (R : Semiring l1) (I : left-ideal-Semiring l2 R)
-  where
-
-  is-subtractive-is-trivial-left-ideal-Semiring :
-    is-trivial-left-ideal-Semiring R I →
-    is-subtractive-left-ideal-Semiring R I
-  is-subtractive-is-trivial-left-ideal-Semiring H u v =
-    is-closed-under-eq-left-ideal-Semiring R I v
-      ( ap (add-Semiring' R _) (H u) ∙ left-unit-law-add-Semiring R _)
-
-module _
-  {l1 : Level} (R : Semiring l1)
-  where
-
-  is-subtractive-trivial-left-ideal-Semiring :
-    is-subtractive-left-ideal-Semiring R (trivial-left-ideal-Semiring R)
-  is-subtractive-trivial-left-ideal-Semiring =
-    is-subtractive-is-trivial-left-ideal-Semiring R
-      ( trivial-left-ideal-Semiring R)
-      ( is-trivial-trivial-left-ideal-Semiring R)
-
-  trivial-subtractive-left-ideal-Semiring :
-    subtractive-left-ideal-Semiring l1 R
-  pr1 trivial-subtractive-left-ideal-Semiring =
-    trivial-left-ideal-Semiring R
-  pr2 trivial-subtractive-left-ideal-Semiring =
-    is-subtractive-trivial-left-ideal-Semiring
-
-module _
-  {l1 l2 : Level} (R : Semiring l1) (I : right-ideal-Semiring l2 R)
-  where
-
-  is-subtractive-is-trivial-right-ideal-Semiring :
-    is-trivial-right-ideal-Semiring R I →
-    is-subtractive-right-ideal-Semiring R I
-  is-subtractive-is-trivial-right-ideal-Semiring H u v =
-    is-closed-under-eq-right-ideal-Semiring R I v
-      ( ap (add-Semiring' R _) (H u) ∙ left-unit-law-add-Semiring R _)
-
-module _
-  {l1 : Level} (R : Semiring l1)
-  where
-
-  is-subtractive-trivial-right-ideal-Semiring :
-    is-subtractive-right-ideal-Semiring R (trivial-right-ideal-Semiring R)
-  is-subtractive-trivial-right-ideal-Semiring =
-    is-subtractive-is-trivial-right-ideal-Semiring R
-      ( trivial-right-ideal-Semiring R)
-      ( is-trivial-trivial-right-ideal-Semiring R)
-
-  trivial-subtractive-right-ideal-Semiring :
-    subtractive-right-ideal-Semiring l1 R
-  pr1 trivial-subtractive-right-ideal-Semiring =
-    trivial-right-ideal-Semiring R
-  pr2 trivial-subtractive-right-ideal-Semiring =
-    is-subtractive-trivial-right-ideal-Semiring
+  trivial-subtractive-ideal-Commutative-Semiring :
+    subtractive-ideal-Commutative-Semiring l1 A
+  trivial-subtractive-ideal-Commutative-Semiring =
+    trivial-subtractive-ideal-Semiring (semiring-Commutative-Semiring A)
 ```
 
 ### Any ideal contained in a trivial ideal is trivial
 
 ```agda
 module _
-  {l1 l2 l3 : Level} (R : Semiring l1)
-  (I : ideal-Semiring l2 R) (J : ideal-Semiring l3 R)
+  {l1 l2 l3 : Level} (A : Commutative-Semiring l1)
+  (I : ideal-Commutative-Semiring l2 A) (J : ideal-Commutative-Semiring l3 A)
   where
 
-  is-trivial-leq-ideal-Semiring :
-    is-trivial-ideal-Semiring R J →
-    leq-ideal-Semiring R I J →
-    is-trivial-ideal-Semiring R I
-  is-trivial-leq-ideal-Semiring H K u = H (K _ u)
-
-module _
-  {l1 l2 l3 : Level} (R : Semiring l1)
-  (I : left-ideal-Semiring l2 R) (J : left-ideal-Semiring l3 R)
-  where
-
-  is-trivial-leq-left-ideal-Semiring :
-    is-trivial-left-ideal-Semiring R J →
-    leq-left-ideal-Semiring R I J →
-    is-trivial-left-ideal-Semiring R I
-  is-trivial-leq-left-ideal-Semiring H K u = H (K _ u)
-
-module _
-  {l1 l2 l3 : Level} (R : Semiring l1)
-  (I : right-ideal-Semiring l2 R) (J : right-ideal-Semiring l3 R)
-  where
-
-  is-trivial-leq-right-ideal-Semiring :
-    is-trivial-right-ideal-Semiring R J →
-    leq-right-ideal-Semiring R I J →
-    is-trivial-right-ideal-Semiring R I
-  is-trivial-leq-right-ideal-Semiring H K u = H (K _ u)
+  is-trivial-leq-ideal-Commutative-Semiring :
+    is-trivial-ideal-Commutative-Semiring A J →
+    leq-ideal-Commutative-Semiring A I J →
+    is-trivial-ideal-Commutative-Semiring A I
+  is-trivial-leq-ideal-Commutative-Semiring =
+    is-trivial-leq-ideal-Semiring (semiring-Commutative-Semiring A) I J
 ```
 
 ### Any trivial ideal is contained in any other ideal
 
 ```agda
 module _
-  {l1 l2 l3 : Level} (R : Semiring l1)
-  (I : ideal-Semiring l2 R) (J : ideal-Semiring l3 R)
+  {l1 l2 l3 : Level} (A : Commutative-Semiring l1)
+  (I : ideal-Commutative-Semiring l2 A) (J : ideal-Commutative-Semiring l3 A)
   where
 
-  leq-is-trivial-ideal-Semiring :
-    is-trivial-ideal-Semiring R I →
-    leq-ideal-Semiring R I J
-  leq-is-trivial-ideal-Semiring H x u =
-    is-closed-under-eq-ideal-Semiring' R J
-      ( contains-zero-ideal-Semiring R J)
-      ( H u)
-
-module _
-  {l1 l2 l3 : Level} (R : Semiring l1)
-  (I : left-ideal-Semiring l2 R) (J : left-ideal-Semiring l3 R)
-  where
-
-  leq-is-trivial-left-ideal-Semiring :
-    is-trivial-left-ideal-Semiring R I →
-    leq-left-ideal-Semiring R I J
-  leq-is-trivial-left-ideal-Semiring H x u =
-    is-closed-under-eq-left-ideal-Semiring' R J
-      ( contains-zero-left-ideal-Semiring R J)
-      ( H u)
-
-module _
-  {l1 l2 l3 : Level} (R : Semiring l1)
-  (I : right-ideal-Semiring l2 R) (J : right-ideal-Semiring l3 R)
-  where
-
-  leq-is-trivial-right-ideal-Semiring :
-    is-trivial-right-ideal-Semiring R I →
-    leq-right-ideal-Semiring R I J
-  leq-is-trivial-right-ideal-Semiring H x u =
-    is-closed-under-eq-right-ideal-Semiring' R J
-      ( contains-zero-right-ideal-Semiring R J)
-      ( H u)
+  leq-is-trivial-ideal-Commutative-Semiring :
+    is-trivial-ideal-Commutative-Semiring A I →
+    leq-ideal-Commutative-Semiring A I J
+  leq-is-trivial-ideal-Commutative-Semiring =
+    leq-is-trivial-ideal-Semiring (semiring-Commutative-Semiring A) I J
 ```

@@ -40,13 +40,15 @@ that is closed under multiplication by elements of `R`.
 
 ```agda
 is-nonunital-subsemiring-subset-Commutative-Semiring :
-  {l1 l2 : Level} (R : Commutative-Semiring l1) (P : subset-Commutative-Semiring l2 R) → UU (l1 ⊔ l2)
+  {l1 l2 : Level} (R : Commutative-Semiring l1) →
+  subset-Commutative-Semiring l2 R → UU (l1 ⊔ l2)
 is-nonunital-subsemiring-subset-Commutative-Semiring R P =
   is-additive-submonoid-subset-Commutative-Semiring R P ×
-  ( is-closed-under-multiplication-subset-Commutative-Semiring R P)
+  is-closed-under-multiplication-subset-Commutative-Semiring R P
 
 is-prop-is-nonunital-subsemiring-subset-Commutative-Semiring :
-  {l1 l2 : Level} (R : Commutative-Semiring l1) (P : subset-Commutative-Semiring l2 R) →
+  {l1 l2 : Level} (R : Commutative-Semiring l1)
+  (P : subset-Commutative-Semiring l2 R) →
   is-prop (is-nonunital-subsemiring-subset-Commutative-Semiring R P)
 is-prop-is-nonunital-subsemiring-subset-Commutative-Semiring R P =
   is-prop-product
@@ -56,67 +58,85 @@ is-prop-is-nonunital-subsemiring-subset-Commutative-Semiring R P =
 Nonunital-Commutative-Subsemiring :
   (l : Level) {l1 : Level} (R : Commutative-Semiring l1) → UU (lsuc l ⊔ l1)
 Nonunital-Commutative-Subsemiring l R =
-  Σ (subset-Commutative-Semiring l R) (is-nonunital-subsemiring-subset-Commutative-Semiring R)
+  Σ ( subset-Commutative-Semiring l R)
+    ( is-nonunital-subsemiring-subset-Commutative-Semiring R)
 
 module _
-  {l1 l2 : Level} (R : Commutative-Semiring l1) (I : Nonunital-Commutative-Subsemiring l2 R)
+  {l1 l2 : Level} (R : Commutative-Semiring l1)
+  (I : Nonunital-Commutative-Subsemiring l2 R)
   where
 
   subset-Nonunital-Commutative-Subsemiring : subset-Commutative-Semiring l2 R
   subset-Nonunital-Commutative-Subsemiring = pr1 I
 
   is-nonunital-subsemiring-Nonunital-Commutative-Subsemiring :
-    is-nonunital-subsemiring-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-nonunital-subsemiring-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
   is-nonunital-subsemiring-Nonunital-Commutative-Subsemiring = pr2 I
 
-  is-in-Nonunital-Commutative-Subsemiring : type-Commutative-Semiring R → UU l2
+  is-in-Nonunital-Commutative-Subsemiring :
+    type-Commutative-Semiring R → UU l2
   is-in-Nonunital-Commutative-Subsemiring =
     is-in-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
 
   is-prop-is-in-Nonunital-Commutative-Subsemiring :
-    (x : type-Commutative-Semiring R) → is-prop (is-in-Nonunital-Commutative-Subsemiring x)
+    (x : type-Commutative-Semiring R) →
+    is-prop (is-in-Nonunital-Commutative-Subsemiring x)
   is-prop-is-in-Nonunital-Commutative-Subsemiring =
-    is-prop-is-in-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-prop-is-in-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
 
   type-Nonunital-Commutative-Subsemiring : UU (l1 ⊔ l2)
   type-Nonunital-Commutative-Subsemiring =
-    type-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    type-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
 
   inclusion-Nonunital-Commutative-Subsemiring :
     type-Nonunital-Commutative-Subsemiring → type-Commutative-Semiring R
   inclusion-Nonunital-Commutative-Subsemiring =
-    inclusion-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    inclusion-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
 
   ap-inclusion-Nonunital-Commutative-Subsemiring :
     (x y : type-Nonunital-Commutative-Subsemiring) → x ＝ y →
-    inclusion-Nonunital-Commutative-Subsemiring x ＝ inclusion-Nonunital-Commutative-Subsemiring y
+    inclusion-Nonunital-Commutative-Subsemiring x ＝
+    inclusion-Nonunital-Commutative-Subsemiring y
   ap-inclusion-Nonunital-Commutative-Subsemiring =
-    ap-inclusion-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsddemiring
+    ap-inclusion-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
 
   is-in-subset-inclusion-Nonunital-Commutative-Subsemiring :
     (x : type-Nonunital-Commutative-Subsemiring) →
-    is-in-Nonunital-Commutative-Subsemiring (inclusion-Nonunital-Commutative-Subsemiring x)
+    is-in-Nonunital-Commutative-Subsemiring
+      ( inclusion-Nonunital-Commutative-Subsemiring x)
   is-in-subset-inclusion-Nonunital-Commutative-Subsemiring =
-    is-in-subset-inclusion-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-in-subset-inclusion-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
 
   is-closed-under-eq-Nonunital-Commutative-Subsemiring :
-    {x y : type-Commutative-Semiring R} → is-in-Nonunital-Commutative-Subsemiring x →
-    (x ＝ y) → is-in-Nonunital-Commutative-Subsemiring y
+    {x y : type-Commutative-Semiring R} →
+    is-in-Nonunital-Commutative-Subsemiring x →
+    x ＝ y → is-in-Nonunital-Commutative-Subsemiring y
   is-closed-under-eq-Nonunital-Commutative-Subsemiring =
-    is-closed-under-eq-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-closed-under-eq-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
 
   is-closed-under-eq-Nonunital-Commutative-Subsemiring' :
-    {x y : type-Commutative-Semiring R} → is-in-Nonunital-Commutative-Subsemiring y →
-    (x ＝ y) → is-in-Nonunital-Commutative-Subsemiring x
+    {x y : type-Commutative-Semiring R} →
+    is-in-Nonunital-Commutative-Subsemiring y →
+    x ＝ y → is-in-Nonunital-Commutative-Subsemiring x
   is-closed-under-eq-Nonunital-Commutative-Subsemiring' =
-    is-closed-under-eq-subset-Commutative-Semiring' R subset-Nonunital-Commutative-Subsemiring
+    is-closed-under-eq-subset-Commutative-Semiring' R
+      subset-Nonunital-Commutative-Subsemiring
 
   is-nonunital-subsemiring-subset-Nonunital-Commutative-Subsemiring :
-    is-nonunital-subsemiring-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-nonunital-subsemiring-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
   is-nonunital-subsemiring-subset-Nonunital-Commutative-Subsemiring = pr2 I
 
   is-additive-submonoid-Nonunital-Commutative-Subsemiring :
-    is-additive-submonoid-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-additive-submonoid-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
   is-additive-submonoid-Nonunital-Commutative-Subsemiring =
     pr1 is-nonunital-subsemiring-subset-Nonunital-Commutative-Subsemiring
 
@@ -125,12 +145,16 @@ module _
   contains-zero-Nonunital-Commutative-Subsemiring =
     pr1 is-additive-submonoid-Nonunital-Commutative-Subsemiring
 
-  zero-Nonunital-Commutative-Subsemiring : type-Nonunital-Commutative-Subsemiring
-  pr1 zero-Nonunital-Commutative-Subsemiring = zero-Commutative-Semiring R
-  pr2 zero-Nonunital-Commutative-Subsemiring = contains-zero-Nonunital-Commutative-Subsemiring
+  zero-Nonunital-Commutative-Subsemiring :
+    type-Nonunital-Commutative-Subsemiring
+  pr1 zero-Nonunital-Commutative-Subsemiring =
+    zero-Commutative-Semiring R
+  pr2 zero-Nonunital-Commutative-Subsemiring =
+    contains-zero-Nonunital-Commutative-Subsemiring
 
   is-closed-under-addition-Nonunital-Commutative-Subsemiring :
-    is-closed-under-addition-subset-Commutative-Semiring R subset-Nonunital-Commutative-Subsemiring
+    is-closed-under-addition-subset-Commutative-Semiring R
+      subset-Nonunital-Commutative-Subsemiring
   is-closed-under-addition-Nonunital-Commutative-Subsemiring =
     pr2 is-additive-submonoid-Nonunital-Commutative-Subsemiring
 
@@ -144,7 +168,8 @@ module _
     is-closed-under-addition-Nonunital-Commutative-Subsemiring
 
   add-Nonunital-Commutative-Subsemiring :
-    (x y : type-Nonunital-Commutative-Subsemiring) → type-Nonunital-Commutative-Subsemiring
+    (x y : type-Nonunital-Commutative-Subsemiring) →
+    type-Nonunital-Commutative-Subsemiring
   pr1 (add-Nonunital-Commutative-Subsemiring x y) =
     add-Commutative-Semiring R
       ( inclusion-Nonunital-Commutative-Subsemiring x)
@@ -159,13 +184,16 @@ module _
     pr2 is-nonunital-subsemiring-subset-Nonunital-Commutative-Subsemiring
 
   mul-Nonunital-Commutative-Subsemiring :
-    (x y : type-Nonunital-Commutative-Subsemiring) → type-Nonunital-Commutative-Subsemiring
+    (x y : type-Nonunital-Commutative-Subsemiring) →
+    type-Nonunital-Commutative-Subsemiring
   pr1 (mul-Nonunital-Commutative-Subsemiring x y) =
     mul-Commutative-Semiring R
       ( inclusion-Nonunital-Commutative-Subsemiring x)
       ( inclusion-Nonunital-Commutative-Subsemiring y)
   pr2 (mul-Nonunital-Commutative-Subsemiring x y) =
-    is-closed-under-multiplication-Nonunital-Commutative-Subsemiring (pr2 x) (pr2 y)
+    is-closed-under-multiplication-Nonunital-Commutative-Subsemiring
+      ( pr2 x)
+      ( pr2 y)
 ```
 
 ## Properties
@@ -174,7 +202,8 @@ module _
 
 ```agda
 module _
-  {l1 l2 l3 : Level} (R : Commutative-Semiring l1) (I : Nonunital-Commutative-Subsemiring l2 R)
+  {l1 l2 l3 : Level} (R : Commutative-Semiring l1)
+  (I : Nonunital-Commutative-Subsemiring l2 R)
   where
 
   has-same-elements-Nonunital-Commutative-Subsemiring :
@@ -185,13 +214,15 @@ module _
       ( subset-Nonunital-Commutative-Subsemiring R J)
 
 module _
-  {l1 l2 : Level} (R : Commutative-Semiring l1) (I : Nonunital-Commutative-Subsemiring l2 R)
+  {l1 l2 : Level} (R : Commutative-Semiring l1)
+  (I : Nonunital-Commutative-Subsemiring l2 R)
   where
 
   refl-has-same-elements-Nonunital-Commutative-Subsemiring :
     has-same-elements-Nonunital-Commutative-Subsemiring R I I
   refl-has-same-elements-Nonunital-Commutative-Subsemiring =
-    refl-has-same-elements-subtype (subset-Nonunital-Commutative-Subsemiring R I)
+    refl-has-same-elements-subtype
+      ( subset-Nonunital-Commutative-Subsemiring R I)
 
   is-torsorial-has-same-elements-Nonunital-Commutative-Subsemiring :
     is-torsorial (has-same-elements-Nonunital-Commutative-Subsemiring R I)
@@ -206,7 +237,7 @@ module _
 
   has-same-elements-eq-Nonunital-Commutative-Subsemiring :
     (J : Nonunital-Commutative-Subsemiring l2 R) →
-    (I ＝ J) → has-same-elements-Nonunital-Commutative-Subsemiring R I J
+    I ＝ J → has-same-elements-Nonunital-Commutative-Subsemiring R I J
   has-same-elements-eq-Nonunital-Commutative-Subsemiring .I refl =
     refl-has-same-elements-Nonunital-Commutative-Subsemiring
 

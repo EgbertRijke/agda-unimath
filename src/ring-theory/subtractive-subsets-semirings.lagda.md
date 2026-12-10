@@ -22,8 +22,8 @@ open import ring-theory.subsets-semirings
 
 ## Idea
 
-A [subset](ring-theory.left-ideals-semirings.md) `S` of a [semiring](ring-theory.semirings.md) `R` is said to be
-{{#concept "subtractive" Disambiguation="subset of a semiring" Agda=Subtractive-Left-Ideal-Semiring}}
+A [subset](ring-theory.subsets-semirings.md) `S` of a [semiring](ring-theory.semirings.md) `R` is said to be
+{{#concept "subtractive" Disambiguation="subset of a semiring" Agda=is-subtractive-subset-Semiring}}
 if for any `x y ∈ R` we have
 
 ```text
