@@ -111,14 +111,10 @@ module _
   is-closed-under-eq-Subsemiring' =
     is-closed-under-eq-subset-Semiring' R subset-Subsemiring
 
-  is-subsemiring-subset-Subsemiring :
-    is-subsemiring-subset-Semiring R subset-Subsemiring
-  is-subsemiring-subset-Subsemiring = pr2 I
-
   is-additive-submonoid-Subsemiring :
     is-additive-submonoid-subset-Semiring R subset-Subsemiring
   is-additive-submonoid-Subsemiring =
-    pr1 is-subsemiring-subset-Subsemiring
+    pr1 is-subsemiring-Subsemiring
 
   contains-zero-Subsemiring :
     is-in-Subsemiring (zero-Semiring R)
@@ -143,7 +139,7 @@ module _
   contains-one-Subsemiring :
     is-in-Subsemiring (one-Semiring R)
   contains-one-Subsemiring =
-    pr1 (pr2 is-subsemiring-subset-Subsemiring)
+    pr1 (pr2 is-subsemiring-Subsemiring)
 
   one-Subsemiring : type-Subsemiring
   pr1 one-Subsemiring = one-Semiring R
@@ -152,7 +148,7 @@ module _
   is-closed-under-multiplication-Subsemiring :
     is-closed-under-multiplication-subset-Semiring R subset-Subsemiring
   is-closed-under-multiplication-Subsemiring =
-    pr2 (pr2 is-subsemiring-subset-Subsemiring)
+    pr2 (pr2 is-subsemiring-Subsemiring)
 
   mul-Subsemiring : (x y : type-Subsemiring) → type-Subsemiring
   pr1 (mul-Subsemiring x y) =

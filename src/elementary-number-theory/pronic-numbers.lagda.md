@@ -173,7 +173,7 @@ The computation of the sum of pronic numbers is stated as exercise 4 in section
 ```agda
 sum-of-pronic-numbers-ℕ : ℕ → ℕ
 sum-of-pronic-numbers-ℕ n =
-  sum-Fin-ℕ (succ-ℕ n) (λ i → pronic-number-ℕ (nat-Fin (succ-ℕ n) i))
+  sum-fin-sequence-ℕ (succ-ℕ n) (λ i → pronic-number-ℕ (nat-Fin (succ-ℕ n) i))
 
 dividend-sum-of-pronic-numbers-ℕ : ℕ → ℕ
 dividend-sum-of-pronic-numbers-ℕ n = pronic-number-ℕ n *ℕ succ-ℕ (succ-ℕ n)
