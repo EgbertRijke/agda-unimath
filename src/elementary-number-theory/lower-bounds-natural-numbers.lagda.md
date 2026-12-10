@@ -232,8 +232,6 @@ increase-is-lower-bound-ℕ :
   is-lower-bound-ℕ P n → ¬ P n → is-lower-bound-ℕ P (succ-ℕ n)
 increase-is-lower-bound-ℕ P n H f m p =
   map-left-unit-law-coproduct-is-empty
-    ( n ＝ m)
-    ( succ-ℕ n ≤-ℕ m)
     ( λ α → f (tr P (inv α) p))
     ( decide-leq-ℕ n m (H m p))
 ```

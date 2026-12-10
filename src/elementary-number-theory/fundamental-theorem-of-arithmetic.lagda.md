@@ -188,7 +188,209 @@ module _
   is-prime-decomposition-list-ℕ-Prop : Prop lzero
   pr1 is-prime-decomposition-list-ℕ-Prop = is-prime-decomposition-list-ℕ
   pr2 is-prime-decomposition-list-ℕ-Prop = is-prop-is-prime-decomposition-list-ℕ
+```
 
+### Nontrivial divisors
+
+Nontrivial divisors of a natural number are divisors strictly greater than `1`.
+
+```agda
+is-nontrivial-divisor-ℕ : (n x : ℕ) → UU lzero
+is-nontrivial-divisor-ℕ n x = (le-ℕ 1 x) × (div-ℕ x n)
+
+is-prop-is-nontrivial-divisor-ℕ :
+  (n x : ℕ) → is-prop (is-nontrivial-divisor-ℕ n x)
+is-prop-is-nontrivial-divisor-ℕ n x =
+  is-prop-Σ
+    ( is-prop-le-ℕ 1 x)
+    ( λ p → is-prop-div-ℕ x n (is-nonzero-le-ℕ 1 x p))
+
+is-nontrivial-divisor-ℕ-Prop : (n x : ℕ) → Prop lzero
+pr1 (is-nontrivial-divisor-ℕ-Prop n x) = is-nontrivial-divisor-ℕ n x
+pr2 (is-nontrivial-divisor-ℕ-Prop n x) = is-prop-is-nontrivial-divisor-ℕ n x
+
+is-decidable-is-nontrivial-divisor-ℕ :
+  (n x : ℕ) → is-decidable (is-nontrivial-divisor-ℕ n x)
+is-decidable-is-nontrivial-divisor-ℕ n x =
+  is-decidable-product (is-decidable-le-ℕ 1 x) (is-decidable-div-ℕ x n)
+
+is-nontrivial-divisor-diagonal-ℕ :
+  (n : ℕ) → le-ℕ 1 n → is-nontrivial-divisor-ℕ n n
+pr1 (is-nontrivial-divisor-diagonal-ℕ n H) = H
+pr2 (is-nontrivial-divisor-diagonal-ℕ n H) = refl-div-ℕ n
+```
+
+If `l` is a prime decomposition of `n`, then `l` is a list of nontrivial
+divisors of `n`.
+
+```agda
+is-list-of-nontrivial-divisors-ℕ :
+  ℕ → list ℕ → UU lzero
+is-list-of-nontrivial-divisors-ℕ x nil = unit
+is-list-of-nontrivial-divisors-ℕ x (cons y l) =
+  (is-nontrivial-divisor-ℕ x y) × (is-list-of-nontrivial-divisors-ℕ x l)
+
+is-nontrivial-divisors-div-list-ℕ :
+  (x y : ℕ) → div-ℕ x y → (l : list ℕ) →
+  is-list-of-nontrivial-divisors-ℕ x l → is-list-of-nontrivial-divisors-ℕ y l
+is-nontrivial-divisors-div-list-ℕ x y d nil H = star
+is-nontrivial-divisors-div-list-ℕ x y d (cons z l) H =
+  ( pr1 (pr1 H) , transitive-div-ℕ z x y d (pr2 (pr1 H))) ,
+  is-nontrivial-divisors-div-list-ℕ x y d l (pr2 H)
+
+is-divisor-head-is-decomposition-list-ℕ :
+  (x : ℕ) (y : ℕ) (l : list ℕ) →
+  is-decomposition-list-ℕ x (cons y l) →
+  div-ℕ y x
+pr1 (is-divisor-head-is-decomposition-list-ℕ x y l D) =
+  mul-list-ℕ l
+pr2 (is-divisor-head-is-decomposition-list-ℕ x y l D) =
+  commutative-mul-ℕ (mul-list-ℕ l) y ∙ D
+
+is-nontrivial-divisor-head-is-decomposition-is-prime-list-ℕ :
+  (x : ℕ) (y : ℕ) (l : list ℕ) →
+  is-decomposition-list-ℕ x (cons y l) →
+  is-prime-list-ℕ (cons y l) →
+  is-nontrivial-divisor-ℕ x y
+pr1 (is-nontrivial-divisor-head-is-decomposition-is-prime-list-ℕ x y l D P) =
+  le-one-is-prime-ℕ y (pr1 P)
+pr2 (is-nontrivial-divisor-head-is-decomposition-is-prime-list-ℕ x y l D P) =
+  is-divisor-head-is-decomposition-list-ℕ x y l D
+
+is-list-of-nontrivial-divisors-is-decomposition-is-prime-list-ℕ :
+  (x : ℕ) → (l : list ℕ) →
+  is-decomposition-list-ℕ x l →
+  is-prime-list-ℕ l →
+  is-list-of-nontrivial-divisors-ℕ x l
+is-list-of-nontrivial-divisors-is-decomposition-is-prime-list-ℕ x nil _ _ = star
+is-list-of-nontrivial-divisors-is-decomposition-is-prime-list-ℕ
+  ( x)
+  ( cons y l)
+  ( D)
+  ( P) =
+  ( is-nontrivial-divisor-head-is-decomposition-is-prime-list-ℕ x y l D P ,
+    is-nontrivial-divisors-div-list-ℕ
+      ( mul-list-ℕ l)
+      ( x)
+      ( y , D)
+      ( l)
+      ( is-list-of-nontrivial-divisors-is-decomposition-is-prime-list-ℕ
+        ( mul-list-ℕ l)
+        ( l)
+        ( refl)
+        ( pr2 P)))
+
+is-divisor-head-prime-decomposition-list-ℕ :
+  (x : ℕ) (y : ℕ) (l : list ℕ) →
+  is-prime-decomposition-list-ℕ x (cons y l) →
+  div-ℕ y x
+is-divisor-head-prime-decomposition-list-ℕ x y l D =
+  is-divisor-head-is-decomposition-list-ℕ
+    ( x)
+    ( y)
+    ( l)
+    ( is-decomposition-list-is-prime-decomposition-list-ℕ x (cons y l) D)
+
+is-nontrivial-divisor-head-prime-decomposition-list-ℕ :
+  (x : ℕ) (y : ℕ) (l : list ℕ) →
+  is-prime-decomposition-list-ℕ x (cons y l) →
+  is-nontrivial-divisor-ℕ x y
+is-nontrivial-divisor-head-prime-decomposition-list-ℕ x y l D =
+  is-nontrivial-divisor-head-is-decomposition-is-prime-list-ℕ
+    ( x)
+    ( y)
+    ( l)
+    ( is-decomposition-list-is-prime-decomposition-list-ℕ x (cons y l) D)
+    ( is-prime-list-is-prime-decomposition-list-ℕ x (cons y l) D)
+
+is-list-of-nontrivial-divisors-is-prime-decomposition-list-ℕ :
+  (x : ℕ) → (l : list ℕ) →
+  is-prime-decomposition-list-ℕ x l →
+  is-list-of-nontrivial-divisors-ℕ x l
+is-list-of-nontrivial-divisors-is-prime-decomposition-list-ℕ x l D =
+  is-list-of-nontrivial-divisors-is-decomposition-is-prime-list-ℕ
+    ( x)
+    ( l)
+    ( is-decomposition-list-is-prime-decomposition-list-ℕ x l D)
+    ( is-prime-list-is-prime-decomposition-list-ℕ x l D)
+```
+
+## Lemmas
+
+### Every natural number strictly greater than `1` has a least nontrivial divisor
+
+```agda
+least-nontrivial-divisor-ℕ :
+  (n : ℕ) → le-ℕ 1 n → minimal-element-ℕ (is-nontrivial-divisor-ℕ n)
+least-nontrivial-divisor-ℕ n H =
+  well-ordering-principle-ℕ
+    ( is-nontrivial-divisor-ℕ n)
+    ( is-decidable-is-nontrivial-divisor-ℕ n)
+    ( n , is-nontrivial-divisor-diagonal-ℕ n H)
+
+nat-least-nontrivial-divisor-ℕ : (n : ℕ) → le-ℕ 1 n → ℕ
+nat-least-nontrivial-divisor-ℕ n H = pr1 (least-nontrivial-divisor-ℕ n H)
+
+nat-least-nontrivial-divisor-ℕ' : ℕ → ℕ
+nat-least-nontrivial-divisor-ℕ' zero-ℕ = 0
+nat-least-nontrivial-divisor-ℕ' (succ-ℕ zero-ℕ) = 1
+nat-least-nontrivial-divisor-ℕ' (succ-ℕ (succ-ℕ n)) =
+  nat-least-nontrivial-divisor-ℕ (succ-ℕ (succ-ℕ n)) star
+
+le-one-least-nontrivial-divisor-ℕ :
+  (n : ℕ) (H : le-ℕ 1 n) → le-ℕ 1 (nat-least-nontrivial-divisor-ℕ n H)
+le-one-least-nontrivial-divisor-ℕ n H =
+  pr1 (pr1 (pr2 (least-nontrivial-divisor-ℕ n H)))
+
+div-least-nontrivial-divisor-ℕ :
+  (n : ℕ) (H : le-ℕ 1 n) → div-ℕ (nat-least-nontrivial-divisor-ℕ n H) n
+div-least-nontrivial-divisor-ℕ n H =
+  pr2 (pr1 (pr2 (least-nontrivial-divisor-ℕ n H)))
+
+is-minimal-least-nontrivial-divisor-ℕ :
+  (n : ℕ) (H : le-ℕ 1 n) (x : ℕ) (K : le-ℕ 1 x) (d : div-ℕ x n) →
+  leq-ℕ (nat-least-nontrivial-divisor-ℕ n H) x
+is-minimal-least-nontrivial-divisor-ℕ n H x K d =
+  pr2 (pr2 (least-nontrivial-divisor-ℕ n H)) x (K , d)
+```
+
+### The least nontrivial divisor of a number `> 1` is nonzero
+
+```agda
+abstract
+  is-nonzero-least-nontrivial-divisor-ℕ :
+    (n : ℕ) (H : le-ℕ 1 n) → is-nonzero-ℕ (nat-least-nontrivial-divisor-ℕ n H)
+  is-nonzero-least-nontrivial-divisor-ℕ n H =
+    is-nonzero-div-ℕ
+      ( nat-least-nontrivial-divisor-ℕ n H)
+      ( n)
+      ( div-least-nontrivial-divisor-ℕ n H)
+      ( λ where refl → H)
+```
+
+### The least nontrivial divisor of a number `> 1` is prime
+
+```agda
+is-prime-least-nontrivial-divisor-ℕ :
+  (n : ℕ) (H : le-ℕ 1 n) → is-prime-ℕ (nat-least-nontrivial-divisor-ℕ n H)
+pr1 (is-prime-least-nontrivial-divisor-ℕ n H x) (K , L) =
+  map-right-unit-law-coproduct-is-empty
+    ( λ p →
+      contradiction-le-ℕ x l
+        ( le-div-ℕ x l
+          ( is-nonzero-least-nontrivial-divisor-ℕ n H)
+          ( L)
+          ( K))
+        ( is-minimal-least-nontrivial-divisor-ℕ n H x p
+          ( transitive-div-ℕ x l n (div-least-nontrivial-divisor-ℕ n H) L)))
+    ( eq-or-le-leq-ℕ' 1 x
+      ( leq-one-div-ℕ x n
+        ( transitive-div-ℕ x l n
+          ( div-least-nontrivial-divisor-ℕ n H) L)
+        ( leq-le-ℕ 1 n H)))
+```
+
+```agda
 module _
   (x y : ℕ) (l : list ℕ) (H : is-prime-decomposition-list-ℕ x (cons y l))
   where

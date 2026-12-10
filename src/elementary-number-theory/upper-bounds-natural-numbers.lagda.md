@@ -230,8 +230,6 @@ decrease-is-upper-bound-ℕ :
   is-upper-bound-ℕ P (succ-ℕ n) → ¬ P (succ-ℕ n) → is-upper-bound-ℕ P n
 decrease-is-upper-bound-ℕ P n H f m p =
   map-right-unit-law-coproduct-is-empty
-    ( m ≤-ℕ n)
-    ( m ＝ succ-ℕ n)
     ( λ α → f (tr P α p))
     ( decide-leq-succ-ℕ m n (H m p))
 ```

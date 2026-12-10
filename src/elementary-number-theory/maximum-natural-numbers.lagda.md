@@ -25,8 +25,10 @@ open import foundation.functoriality-coproduct-types
 open import foundation.functoriality-dependent-pair-types
 open import foundation.identity-types
 open import foundation.negated-equality
+open import foundation.transport-along-identifications
 open import foundation.type-arithmetic-empty-type
 open import foundation.unit-type
+open import foundation.universe-levels
 
 open import order-theory.least-upper-bounds-posets
 
@@ -248,8 +250,6 @@ is-left-max-ℕ :
   (m n : ℕ) → max-ℕ m n ≠ n → max-ℕ m n ＝ m
 is-left-max-ℕ m n H =
   map-right-unit-law-coproduct-is-empty
-    ( max-ℕ m n ＝ m)
-    ( max-ℕ m n ＝ n)
     ( H)
     ( decide-max-ℕ m n)
 
@@ -257,8 +257,6 @@ is-right-max-ℕ :
   (m n : ℕ) → max-ℕ m n ≠ m → max-ℕ m n ＝ n
 is-right-max-ℕ m n H =
   map-left-unit-law-coproduct-is-empty
-    ( max-ℕ m n ＝ m)
-    ( max-ℕ m n ＝ n)
     ( H)
     ( decide-max-ℕ m n)
 ```
@@ -312,4 +310,14 @@ is-upper-bound-max-standard-finite-family-ℕ (succ-ℕ n) f (inl x) =
     ( is-upper-bound-max-standard-finite-family-ℕ n (f ∘ inl) x)
 is-upper-bound-max-standard-finite-family-ℕ (succ-ℕ n) f (inr star) =
   right-leq-max-ℕ (max-standard-finite-family-ℕ n (f ∘ inl)) (f (inr star))
+```
+
+### Every predicate is closed under binary max
+
+```agda
+is-closed-under-max :
+  {l : Level} (P : ℕ → UU l) {x y : ℕ} → P x → P y → P (max-ℕ x y)
+is-closed-under-max P {x} {y} p q with linear-leq-ℕ x y
+... | inl H = tr P (inv (leq-right-max-ℕ x y H)) q
+... | inr H = tr P (inv (leq-left-max-ℕ x y H)) p
 ```
